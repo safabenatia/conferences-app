@@ -1,0 +1,43 @@
+<div class="container py-4">
+  <h2 class="mb-4 fw-bold">Liste des conférences</h2>
+
+  <div class="row g-4">
+    @for (conf of conferences; track conf.id) {
+      <div class="col-12 col-md-6 col-lg-4 col-xl-3">
+        <div class="card h-100 shadow-sm">
+          <img [src]="conf.image" class="card-img-top conf-img" [alt]="conf.title">
+
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">{{ conf.title }}</h5>
+
+            <p class="mb-1 text-secondary small">
+              <i class="bi bi-geo-alt me-1"></i>{{ conf.address }}
+            </p>
+            <p class="mb-2 text-secondary small">
+              <i class="bi bi-calendar-event me-1"></i>
+              {{ conf.date | date:'dd/MM/yyyy HH:mm' }}
+            </p>
+
+            <p class="card-text">{{ conf.description }}</p>
+
+            <div class="mt-auto">
+              @if (conf.nbAvailable > 0) {
+                <span class="badge bg-success mb-2">
+                  {{ conf.nbAvailable }} places disponibles
+                </span>
+              } @else {
+                <span class="badge bg-danger mb-2">Complet</span>
+              }
+
+              <button class="btn btn-primary w-100"
+                      [disabled]="conf.nbAvailable === 0"
+                      (click)="reserve(conf)">
+                Réserver
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</div>
