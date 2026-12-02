@@ -1,43 +1,50 @@
 <div class="container py-4">
-  <h2 class="mb-4 fw-bold">Liste des conférences</h2>
 
-  <div class="row g-4">
-    @for (conf of conferences; track conf.id) {
-      <div class="col-12 col-md-6 col-lg-4 col-xl-3">
-        <div class="card h-100 shadow-sm">
-          <img [src]="conf.image" class="card-img-top conf-img" [alt]="conf.title">
+  <!-- 1- Interpolation : {{ variable }} -->
+  <h1 class="mb-4">{{ title }}</h1>
 
-          <div class="card-body d-flex flex-column">
-            <h5 class="card-title">{{ conf.title }}</h5>
+  <!-- 4- Two-way binding : [(ngModel)] -->
+  <form class="mb-3">
+    <input type="text" name="title" class="form-control"
+           placeholder="search by title" [(ngModel)]="searchTitle">
+  </form>
+  <p class="text-secondary">Recherche : {{ searchTitle }}</p>
 
-            <p class="mb-1 text-secondary small">
-              <i class="bi bi-geo-alt me-1"></i>{{ conf.address }}
-            </p>
-            <p class="mb-2 text-secondary small">
-              <i class="bi bi-calendar-event me-1"></i>
-              {{ conf.date | date:'dd/MM/yyyy HH:mm' }}
-            </p>
-
-            <p class="card-text">{{ conf.description }}</p>
-
-            <div class="mt-auto">
-              @if (conf.nbAvailable > 0) {
-                <span class="badge bg-success mb-2">
-                  {{ conf.nbAvailable }} places disponibles
-                </span>
-              } @else {
-                <span class="badge bg-danger mb-2">Complet</span>
-              }
-
-              <button class="btn btn-primary w-100"
-                      [disabled]="conf.nbAvailable === 0"
-                      (click)="reserve(conf)">
-                Réserver
+  <table class="table table-striped align-middle">
+    <thead>
+    <tr>
+      <th>id</th>
+      <th>title</th>
+      <th>date</th>
+      <th>address</th>
+      <th>Available places</th>
+      <th>Participate</th>
+    </tr>
+    </thead>
+    <tbody>
+      @for (conference of listConferences; track conference.id) {
+        @if (!searchTitle || conference.title.toLowerCase().includes(searchTitle.toLowerCase())) {
+          <tr>
+            <td>{{ conference.id }}</td>
+            <td>{{ conference.title | uppercase }}</td>
+            <td>{{ conference.date }}</td>
+            <td>{{ conference.address }}</td>
+            <td>{{ conference.nbr_Max - conference.nbr_Participation }}</td>
+            <td>
+              <!-- 2- Property binding : [property]="expression" -->
+              <!-- 3- Event binding : (event)="action()" -->
+              <button class="btn btn-sm btn-success"
+                      [hidden]="!(conference.nbr_Max - conference.nbr_Participation > 0)"
+                      (click)="participate(conference)">
+                participate
               </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    }
-  </div>
+              @if (conference.nbr_Max - conference.nbr_Participation == 0) {
+                <span class="badge bg-danger">Complet</span>
+              }
+            </td>
+          </tr>
+        }
+      }
+    </tbody>
+  </table>
 </div>

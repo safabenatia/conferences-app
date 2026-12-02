@@ -1,56 +1,51 @@
-import { Component } from '@angular/core';
-import { DatePipe } from '@angular/common';
+import { Component, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { Conference } from '../../models/conference';
 
 @Component({
   selector: 'app-home',
-  imports: [DatePipe],
+  imports: [CommonModule, FormsModule],
   templateUrl: './home.html',
-  styleUrl: './home.css'
+  styleUrl: './home.css',
 })
-export class Home {
-  conferences: Conference[] = [
-    {
-      id: 1,
-      image: 'https://picsum.photos/seed/conf1/600/400',
-      title: 'Introduction à Angular 20',
-      address: 'Palais des Congrès, Tunis',
-      date: new Date('2026-12-10T09:00:00'),
-      description: 'Découvrez les nouveautés d’Angular : composants standalone, signals et control flow.',
-      nbAvailable: 25
-    },
-    {
-      id: 2,
-      image: 'https://picsum.photos/seed/conf2/600/400',
-      title: 'Intelligence Artificielle & Web',
-      address: 'Cité des Sciences, Tunis',
-      date: new Date('2026-12-15T14:00:00'),
-      description: 'Comment intégrer l’IA dans vos applications web modernes.',
-      nbAvailable: 10
-    },
-    {
-      id: 3,
-      image: 'https://picsum.photos/seed/conf3/600/400',
-      title: 'Cybersécurité en entreprise',
-      address: 'Hôtel Laico, Tunis',
-      date: new Date('2027-01-08T10:30:00'),
-      description: 'Bonnes pratiques et outils pour protéger vos systèmes d’information.',
-      nbAvailable: 0
-    },
-    {
-      id: 4,
-      image: 'https://picsum.photos/seed/conf4/600/400',
-      title: 'DevOps & Cloud',
-      address: 'ISET Charguia, Tunis',
-      date: new Date('2027-01-20T09:30:00'),
-      description: 'CI/CD, Docker et déploiement cloud : de la théorie à la pratique.',
-      nbAvailable: 40
-    }
-  ];
+export class Home implements OnInit {
+  // attributs
+  title: string;
+  listConferences: Conference[];
+  searchTitle: string = '';
 
-  reserve(conf: Conference) {
-    if (conf.nbAvailable > 0) {
-      conf.nbAvailable--;
-    }
+  // 1- première méthode exécutée : création de l'instance
+  constructor() {}
+
+  // 2- deuxième méthode exécutée
+  ngOnInit() {
+    this.title = 'Home 4DAS 9';
+    this.listConferences = [
+      {
+        id: 1,
+        title: 'Angular Conference',
+        description: 'Angular Conference Developer',
+        address: 'ESPRIT-Tunisia',
+        nbr_Max: 50,
+        nbr_Participation: 48,
+        date: '10-12-2026',
+        picture: 'https://picsum.photos/seed/conf1/600/400'
+      },
+      {
+        id: 2,
+        title: 'Angular React',
+        description: 'Angular Conference Developer',
+        address: 'ESPRIT-Tunisia',
+        nbr_Max: 50,
+        nbr_Participation: 50,
+        date: '10-11-2026',
+        picture: 'https://picsum.photos/seed/conf2/600/400'
+      }
+    ];
+  }
+
+  participate(conference: Conference): void {
+    conference.nbr_Participation++;
   }
 }
