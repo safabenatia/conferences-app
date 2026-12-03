@@ -1,3 +1,5 @@
+import { Organizer } from './organizer';
+
 export interface Conference {
   id: number;
   title: string;
@@ -7,4 +9,5 @@ export interface Conference {
   nbr_Max: number;
   nbr_Participation: number;
   date: string;
+  organizers: Organizer[];
 }

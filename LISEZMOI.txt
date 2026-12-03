@@ -1,0 +1,12 @@
+LANCER LE PROJET
+1) Ouvrir un terminal DANS ce dossier (celui qui contient angular.json)
+2) npm install
+3) ng serve --o      (ou: npx ng serve --o)
+
+DEPLOIEMENT GITHUB PAGES
+ng deploy --base-href=/conferences-app/
+
+GIT
+git add .
+git commit -m "message"
+git push
