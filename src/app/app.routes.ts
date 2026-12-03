@@ -1,7 +1,12 @@
 import { Routes } from '@angular/router';
 import { Home } from './pages/home/home';
+import { ListConference } from './components/listconfernce/listconfernce';
+import { DetailConference } from './pages/detail-conference/detail-conference';
 
 export const routes: Routes = [
-  { path: '', component: Home },
-  { path: '**', redirectTo: '' }
+  { path: 'home', component: Home },
+  { path: 'list', component: ListConference },
+  { path: 'conference/:id', component: DetailConference },
+  { path: '', redirectTo: 'home', pathMatch: 'full' },
+  { path: '**', redirectTo: 'home' }
 ];

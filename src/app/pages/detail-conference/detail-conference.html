@@ -1,0 +1,32 @@
+<div class="container py-4">
+  @if (conference) {
+    <div class="card shadow-sm">
+      <img [src]="conference.picture" [alt]="conference.title" class="card-img-top detail-img">
+      <div class="card-body">
+        <h2 class="card-title">{{ conference.title | uppercase }}</h2>
+        <p class="text-secondary">{{ conference.description }}</p>
+
+        <ul class="list-group list-group-flush mb-3">
+          <li class="list-group-item"><strong>Date :</strong> {{ conference.date }}</li>
+          <li class="list-group-item"><strong>Adresse :</strong> {{ conference.address }}</li>
+          <li class="list-group-item">
+            <strong>Places disponibles :</strong>
+            {{ conference.nbr_Max - conference.nbr_Participation }} / {{ conference.nbr_Max }}
+          </li>
+        </ul>
+
+        <h5>Organisée par</h5>
+        @for (org of conference.organizers; track org.id) {
+          <span class="badge text-bg-light border me-1 d-inline-flex align-items-center gap-1">
+            <img [src]="org.picture" [alt]="org.name" class="rounded-circle org-avatar">
+            {{ org.name }}
+          </span>
+        } @empty {
+          <span class="text-secondary fst-italic">Aucun organisateur</span>
+        }
+      </div>
+    </div>
+  } @else {
+    <div class="alert alert-warning">Conférence introuvable.</div>
+  }
+</div>

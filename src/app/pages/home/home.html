@@ -33,7 +33,10 @@
             <td>{{ conference.nbr_Max - conference.nbr_Participation }}</td>
             <td>
               @for (org of conference.organizers; track org.id) {
-                <span class="badge text-bg-light border me-1">{{ org.name }}</span>
+                <span class="badge text-bg-light border me-1 d-inline-flex align-items-center gap-1">
+                  <img [src]="org.picture" [alt]="org.name" class="rounded-circle org-avatar">
+                  {{ org.name }}
+                </span>
               } @empty {
                 <span class="text-secondary fst-italic">Aucun organisateur</span>
               }

@@ -1,0 +1,10 @@
+.detail-img {
+  height: 240px;
+  object-fit: cover;
+}
+
+.org-avatar {
+  width: 22px;
+  height: 22px;
+  object-fit: cover;
+}
